@@ -1,0 +1,20 @@
+ let amount= document.querySelector(".amount input");
+    let amtVal=amount.value;
+    // console.log(amtVal);
+    if(amtVal==="" || amtVal<1){
+        amtVal=1;
+        amount.value="1";
+    }
+
+    // console.log(fromCurr.value, toCurr.value);
+    const URL = `${BASE_URL}${fromCurr.value}&to=${toCurr.value}`;
+    let response = await fetch(URL);
+    // console.log(response);
+    let data=await response.json();
+    // console.log(data);
+    
+    let rate=data["rates"];
+    let mrate=rate[toCurr.value];
+    // console.log(mrate);
+    let finalAmount=amtVal * mrate;
+    msg.innerText=`${amtVal} ${fromCurr.value} = ${finalAmount} ${toCurr.value}`;
